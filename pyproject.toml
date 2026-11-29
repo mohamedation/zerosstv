@@ -1,0 +1,14 @@
+[project]
+name = "zerosstv"
+version = "0.2.0"
+description = "zeroSSTV — Slow-Scan TV receiver (RTL-SDR) for the M5Stack Cardputer Zero"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "Pillow>=9.0"]
+# librtlsdr is loaded via the bundled zerosstv.rtlsdr_min ctypes wrapper.
+# UI draws RGB565 to the framebuffer (zDR style); no pygame/SDL.
+
+[project.scripts]
+zerosstv = "zerosstv.__main__:main"
+
+[tool.setuptools]
+packages = ["zerosstv"]
