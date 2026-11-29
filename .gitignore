@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+debian/.debhelper/
+debian/zerosstv/
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
