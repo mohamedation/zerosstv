@@ -1,0 +1,29 @@
+name: Package deb
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build .deb in Debian Trixie
+        run: |
+          docker run --rm -v "$PWD":/src -w /src debian:trixie bash -c '
+            set -euo pipefail
+            apt-get update
+            apt-get install -y debhelper python3
+            bash scripts/build-deb.sh
+          '
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zerosstv-deb
+          path: dist/zerosstv_*.deb
+          if-no-files-found: error
