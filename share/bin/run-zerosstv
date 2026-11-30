@@ -1,0 +1,43 @@
+#!/bin/sh
+# APPLaunch entry point for Cardputer Zero — zeroSSTV
+# Display: framebuffer (same as zDR) — no SDL/Wayland.
+# Keys: TCA8418 evdev. Audio: unused (decoder is visual).
+set -eu
+
+ROOT=/usr/share/zerosstv
+[ -d "$ROOT" ] || ROOT="$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)"
+
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+    for d in /run/user/*; do
+        if [ -S "$d/pipewire-0" ] || [ -S "$d/wayland-0" ]; then
+            XDG_RUNTIME_DIR="$d"
+            break
+        fi
+    done
+fi
+if [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+    export XDG_RUNTIME_DIR
+    export PIPEWIRE_RUNTIME_DIR="${PIPEWIRE_RUNTIME_DIR:-$XDG_RUNTIME_DIR}"
+fi
+
+# Prefer the Cardputer Zero LCD, fall back to the first framebuffer (zDR style).
+if [ -n "${ZEROSSTV_FB:-}" ]; then
+    FB="$ZEROSSTV_FB"
+elif [ -n "${LV_LINUX_FBDEV_DEVICE:-}" ]; then
+    FB="$LV_LINUX_FBDEV_DEVICE"
+elif [ -e /dev/fb_lcd ]; then
+    FB=/dev/fb_lcd
+else
+    FB=/dev/fb0
+fi
+
+KBD=/dev/input/by-path/platform-3f804000.i2c-event
+
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+
+set -- --fb "$FB" "$@"
+if [ -e "$KBD" ]; then
+    set -- "$@" --kbd "$KBD"
+fi
+
+exec python3 -m zerosstv "$@"
