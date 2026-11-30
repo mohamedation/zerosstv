@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=zeroSSTV
+Comment=Slow-Scan TV receiver for RTL-SDR on Cardputer Zero
+Exec=bin/run-zerosstv
+Terminal=false
+Icon=share/images/zerosstv.png
+Type=Application

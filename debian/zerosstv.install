@@ -1,0 +1,17 @@
+zerosstv/__init__.py usr/share/zerosstv/zerosstv/
+zerosstv/__main__.py usr/share/zerosstv/zerosstv/
+zerosstv/config.py usr/share/zerosstv/zerosstv/
+zerosstv/dsp.py usr/share/zerosstv/zerosstv/
+zerosstv/engine.py usr/share/zerosstv/zerosstv/
+zerosstv/fb.py usr/share/zerosstv/zerosstv/
+zerosstv/keys.py usr/share/zerosstv/zerosstv/
+zerosstv/pngwrite.py usr/share/zerosstv/zerosstv/
+zerosstv/rtlsdr_min.py usr/share/zerosstv/zerosstv/
+zerosstv/selftest.py usr/share/zerosstv/zerosstv/
+zerosstv/sstv.py usr/share/zerosstv/zerosstv/
+zerosstv/synth.py usr/share/zerosstv/zerosstv/
+zerosstv/ui.py usr/share/zerosstv/zerosstv/
+zerosstv/wavio.py usr/share/zerosstv/zerosstv/
+share/bin/run-zerosstv usr/share/APPLaunch/bin/
+share/APPLaunch/applications/zerosstv.desktop usr/share/APPLaunch/applications/
+share/images/zerosstv.png usr/share/APPLaunch/share/images/

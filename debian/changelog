@@ -1,0 +1,27 @@
+zerosstv (0.2.0) trixie; urgency=medium
+
+  * Dropped pygame after using it to sketch the UI; draw to the LCD
+    framebuffer instead
+  * Depend on python3-pil
+  * Launcher opens /dev/fb_lcd (or fb0) and the TCA8418 keyboard
+
+ -- mohamedation <mohamedation@gmail.com>  Fri, 27 Nov 2026 20:35:00 +0100
+
+zerosstv (0.1.2) trixie; urgency=medium
+
+  * Load fonts by path so fontconfig does not stall the UI
+  * Fullscreen at native 320x170
+
+ -- mohamedation <mohamedation@gmail.com>  Fri, 27 Nov 2026 20:23:00 +0100
+
+zerosstv (0.1.1) trixie; urgency=medium
+
+  * Small launcher and font fixes while still on pygame
+
+ -- mohamedation <mohamedation@gmail.com>  Fri, 27 Nov 2026 20:16:00 +0100
+
+zerosstv (0.1.0) trixie; urgency=medium
+
+  * First packaged build; pygame used to lay out the UI on the Zero
+
+ -- mohamedation <mohamedation@gmail.com>  Fri, 27 Nov 2026 19:26:00 +0100
