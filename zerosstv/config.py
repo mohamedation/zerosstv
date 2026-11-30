@@ -40,8 +40,8 @@ DOPPLER = [
 ]
 
 THEMES = [
-    ("dark", "Dark"),
     ("amber", "Amber"),
+    ("dark", "Dark"),
     ("green", "CRT green"),
     ("ice", "Ice"),
 ]
