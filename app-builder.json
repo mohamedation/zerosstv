@@ -1,0 +1,39 @@
+{
+  "app_name": "zeroSSTV",
+  "package_name": "zerosstv",
+  "bin_name": "run-zerosstv",
+  "version": "0.2.0",
+  "description": "An SSTV receiver for the Cardputer Zero that uses an RTL-SDR dongle. Decodes live or from recordings.",
+  "store": {
+    "summary": "Receive slow-scan TV on the Cardputer Zero with an RTL-SDR.",
+    "description": "Receive SSTV pictures on the Cardputer Zero using an RTL-SDR.\n\nThe home screen has Receive, Decode and Settings. You tune with the waterfall and the image draws in line by line as it decodes (Martin, Scottie, Robot and PD modes). If the CPU can't keep up, the audio is saved as a WAV so you can decode it later.\n\nYou'll need an RTL-SDR on the USB port and an antenna. I've tested it with a Nooelec NESDR Smart v5, but a Blog V4 or any RTL2832U stick should work too. Images are saved to ~/zerosstv/images and recordings to ~/zerosstv/recordings.\n\nIt talks to librtlsdr as a normal user, so there's no root service.",
+    "icon": "store/icon.png",
+    "screenshots": [
+      "store/screenshots/screenshot1.png",
+      "store/screenshots/screenshot2.png",
+      "store/screenshots/screenshot3.png",
+      "store/screenshots/theme-dark.png",
+      "store/screenshots/theme-green.png",
+      "store/screenshots/theme-ice.png"
+    ],
+    "categories": [
+      "Radio & Comms"
+    ],
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": false,
+      "additional_hardware": true,
+      "background_service": false,
+      "external_display": false
+    },
+    "author": {
+      "display_name": "mohamedation",
+      "github": "mohamedation"
+    },
+    "source_repo": "https://github.com/mohamedation/zerosstv",
+    "license": "MIT",
+    "share_code": "sstv"
+  }
+}
